@@ -1,0 +1,18 @@
+# Dependências
+/vendor/
+/node_modules/
+
+# Build
+*.zip
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.idea/
+.vscode/
+*.sublime-*
+
+# Logs
+*.log
