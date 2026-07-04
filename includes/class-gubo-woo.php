@@ -90,8 +90,18 @@ final class Gubo_Woo {
 	 */
 	private function includes() {
 		require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-settings.php';
+		require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-logger.php';
+		require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-http.php';
+		require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-payload.php';
+		require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-sync.php';
 
 		new Gubo_Woo_Settings();
+		new Gubo_Woo_Sync();
+
+		if ( is_admin() ) {
+			require_once GUBO_WOO_PLUGIN_DIR . 'includes/class-gubo-woo-admin-log.php';
+			new Gubo_Woo_Admin_Log();
+		}
 	}
 
 	/**

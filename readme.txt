@@ -4,7 +4,7 @@ Tags: woocommerce, gubo, integração
 Requires at least: 6.0
 Tested up to: 6.5
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,12 @@ WooCommerce > Configurações > Integração.
 3. Acesse WooCommerce > Configurações > Integração > Gubo para configurar.
 
 == Changelog ==
+
+= 0.2.0 =
+* Sincronização de pedidos e produtos WooCommerce → Gubo via worker (RPA).
+* Envio assíncrono e assinado (HMAC) para o worker; tela de configuração e log.
+* Como a Gubo (Bubble) não expõe API de dados, a automação é feita pelo worker
+  incluído na pasta /worker (Node + Playwright), com alertas por e-mail/Telegram.
 
 = 0.1.0 =
 * Versão inicial: esqueleto do plugin.

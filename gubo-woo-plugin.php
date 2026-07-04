@@ -3,7 +3,7 @@
  * Plugin Name:       Gubo for WooCommerce
  * Plugin URI:        https://github.com/msrougi/gubo-woo-plugin
  * Description:       Integração Gubo com WooCommerce. Esqueleto base para construção da integração.
- * Version:           0.1.0
+ * Version:           0.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Gubo
@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Constantes do plugin.
  */
-define( 'GUBO_WOO_VERSION', '0.1.0' );
+define( 'GUBO_WOO_VERSION', '0.2.0' );
 define( 'GUBO_WOO_PLUGIN_FILE', __FILE__ );
 define( 'GUBO_WOO_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'GUBO_WOO_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

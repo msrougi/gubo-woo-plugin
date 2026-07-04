@@ -55,40 +55,80 @@ class Gubo_Woo_Settings {
 
 		return array(
 			array(
-				'title' => __( 'Integração Gubo', 'gubo-woo' ),
+				'title' => __( 'Integração Gubo (via worker)', 'gubo-woo' ),
 				'type'  => 'title',
-				'desc'  => __( 'Configure as credenciais da integração com a Gubo.', 'gubo-woo' ),
+				'desc'  => __( 'A sincronização é feita por um worker (VPS) que automatiza a Gubo. Configure abaixo o endereço e o segredo compartilhado.', 'gubo-woo' ),
 				'id'    => 'gubo_woo_settings_title',
 			),
 			array(
-				'title'    => __( 'Habilitar integração', 'gubo-woo' ),
-				'desc'     => __( 'Ativar a sincronização com a Gubo.', 'gubo-woo' ),
-				'id'       => 'gubo_woo_enabled',
-				'type'     => 'checkbox',
-				'default'  => 'no',
+				'title'   => __( 'Habilitar integração', 'gubo-woo' ),
+				'desc'    => __( 'Ativar o envio de pedidos/produtos ao worker.', 'gubo-woo' ),
+				'id'      => 'gubo_woo_enabled',
+				'type'    => 'checkbox',
+				'default' => 'no',
 			),
 			array(
-				'title'    => __( 'Chave de API', 'gubo-woo' ),
-				'desc'     => __( 'Informe a chave de API fornecida pela Gubo.', 'gubo-woo' ),
-				'id'       => 'gubo_woo_api_key',
+				'title'    => __( 'URL do worker', 'gubo-woo' ),
+				'desc'     => __( 'Endereço base do worker no VPS (ex.: https://worker.seudominio.com).', 'gubo-woo' ),
+				'id'       => 'gubo_woo_worker_url',
+				'type'     => 'url',
+				'default'  => '',
+				'desc_tip' => true,
+			),
+			array(
+				'title'    => __( 'Segredo compartilhado', 'gubo-woo' ),
+				'desc'     => __( 'Chave secreta usada para assinar as requisições (HMAC). Deve ser igual à configurada no worker.', 'gubo-woo' ),
+				'id'       => 'gubo_woo_shared_secret',
 				'type'     => 'password',
 				'default'  => '',
 				'desc_tip' => true,
 			),
 			array(
-				'title'    => __( 'Ambiente', 'gubo-woo' ),
-				'id'       => 'gubo_woo_environment',
-				'type'     => 'select',
-				'default'  => 'sandbox',
-				'options'  => array(
-					'sandbox'    => __( 'Sandbox', 'gubo-woo' ),
-					'production' => __( 'Produção', 'gubo-woo' ),
-				),
+				'title'   => __( 'Sincronizar pedidos', 'gubo-woo' ),
+				'desc'    => __( 'Enviar pedidos do WooCommerce para a Gubo.', 'gubo-woo' ),
+				'id'      => 'gubo_woo_sync_orders',
+				'type'    => 'checkbox',
+				'default' => 'yes',
+			),
+			array(
+				'title'    => __( 'Status que disparam o envio', 'gubo-woo' ),
+				'desc'     => __( 'Pedidos que atingirem estes status serão enviados.', 'gubo-woo' ),
+				'id'       => 'gubo_woo_order_statuses',
+				'type'     => 'multiselect',
+				'class'    => 'wc-enhanced-select',
+				'default'  => array( 'processing', 'completed' ),
+				'options'  => self::order_status_options(),
+				'desc_tip' => true,
+			),
+			array(
+				'title'   => __( 'Sincronizar produtos', 'gubo-woo' ),
+				'desc'    => __( 'Enviar produtos criados/atualizados para a Gubo.', 'gubo-woo' ),
+				'id'      => 'gubo_woo_sync_products',
+				'type'    => 'checkbox',
+				'default' => 'yes',
 			),
 			array(
 				'type' => 'sectionend',
 				'id'   => 'gubo_woo_settings_end',
 			),
 		);
+	}
+
+	/**
+	 * Lista os status de pedido do WooCommerce para o multiselect.
+	 *
+	 * @return array
+	 */
+	private static function order_status_options() {
+		$options = array();
+
+		if ( function_exists( 'wc_get_order_statuses' ) ) {
+			foreach ( wc_get_order_statuses() as $key => $label ) {
+				// wc_get_order_statuses() retorna chaves com prefixo 'wc-'.
+				$options[ str_replace( 'wc-', '', $key ) ] = $label;
+			}
+		}
+
+		return $options;
 	}
 }

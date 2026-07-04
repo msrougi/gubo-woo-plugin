@@ -1,0 +1,16 @@
+[Unit]
+Description=Gubo Woo Worker (RPA WooCommerce -> Gubo)
+After=network.target
+
+[Service]
+Type=simple
+# Ajuste User e o caminho conforme seu VPS.
+User=gubo
+WorkingDirectory=/opt/gubo-woo-worker
+ExecStart=/usr/bin/node src/server.js
+Restart=always
+RestartSec=5
+Environment=NODE_ENV=production
+
+[Install]
+WantedBy=multi-user.target
